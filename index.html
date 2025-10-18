@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musik Facts🎸</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1 class="title">Musik Facts🎶</h1>
+    <p class="subtitle">Explora el <strong>Mundo del Rock</strong> y demuestra tus reflejos.</p>
+  </header>
+
+  <main>
+    <!-- 🌎 SECCIÓN PRINCIPAL -->
+    <section class="world-section">
+      <h2>Mundo del Rock</h2>
+      <p>Haz click en una tarjeta para descubrir canciones, historias y datos curiosos. 🤘</p>
+
+      <div class="card-container">
+        <div class="card" data-topic="reinas">
+          <div class="card-emoji">👑</div>
+          <h3>Reinas y Revoluciones</h3>
+          <p>Desde los Sex Pistols hasta Queen, el rock ha sido un grito contra el poder y la monarquía. 🧨</p>
+          <div class="card-content hidden">
+            <ul>
+              <li>🎵 “God Save the Queen” — Sex Pistols</li>
+              <li>🎵 “Killer Queen” — Queen</li>
+              <li>💬 Curiosidad: “God Save the Queen” fue prohibida por la BBC por su crítica al sistema.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" data-topic="naturaleza">
+          <div class="card-emoji">🌿</div>
+          <h3>Naturaleza y Rebeldía</h3>
+          <p>Bandas como Metallica y Radiohead han usado su voz para hablar del planeta. 🌍</p>
+          <div class="card-content hidden">
+            <ul>
+              <li>🎵 “Blackened” — Metallica</li>
+              <li>🎵 “Idioteque” — Radiohead</li>
+              <li>💬 Dato: Radiohead fue una de las primeras bandas en hacer giras con enfoque ecológico.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" data-topic="solos">
+          <div class="card-emoji">🎸</div>
+          <h3>Solos Legendarios</h3>
+          <p>Slash, Hendrix o Brian May redefinieron lo que significa un solo de guitarra. 🎶</p>
+          <div class="card-content hidden">
+            <ul>
+              <li>🎵 “Eruption” — Van Halen</li>
+              <li>🎵 “All Along the Watchtower” — Jimi Hendrix</li>
+              <li>💬 Dato: Hendrix tocaba su guitarra al revés… ¡porque era zurdo!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" data-topic="hits">
+          <div class="card-emoji">💫</div>
+          <h3>One Hit Wonders</h3>
+          <p>Artistas que tocaron la cima con una sola canción... pero marcaron generaciones. 🎤</p>
+          <div class="card-content hidden">
+            <ul>
+              <li>🎵 “Take On Me” — A-ha</li>
+              <li>🎵 “Video Killed the Radio Star” — The Buggles</li>
+              <li>💬 Curiosidad: “Take On Me” fue grabada tres veces hasta alcanzar el éxito.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" data-topic="curiosidades">
+          <div class="card-emoji">💡</div>
+          <h3>Curiosidades Musicales</h3>
+          <p>Historias ocultas detrás de himnos y portadas del rock. 🧠</p>
+          <div class="card-content hidden">
+            <ul>
+              <li>🎵 “Smells Like Teen Spirit” — Nirvana</li>
+              <li>💬 Dato: La frase nació de un desodorante real llamado “Teen Spirit”.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🎮 SECCIÓN DEL JUEGO -->
+        </section>
+
+    <!-- 🎮 SECCIÓN DEL JUEGO -->
+    <section id="juego" class="container">
+      <h2>🎮 Visual Hero</h2>
+      <p class="lead">Presiona las teclas correctas cuando las notas lleguen a la línea. ¡Pon a prueba tus reflejos!</p>
+
+      <div id="game-area">
+        <!-- Zona donde se presionan las teclas -->
+        <div id="hit-zone">
+          <div class="key" data-key="A">A</div>
+          <div class="key" data-key="S">S</div>
+          <div class="key" data-key="D">D</div>
+          <div class="key" data-key="F">F</div>
+        </div>
+
+        <!-- Notas que caen -->
+        <div id="notes-container"></div>
+
+        <!-- Panel de puntuación -->
+        <div class="score-panel">
+          <p>Ronda: <span id="round">1</span> / 5</p>
+          <p>Puntaje: <span id="score">0</span></p>
+          <button id="startGame">Iniciar juego</button>
+        </div>
+
+        <!-- Mensaje final -->
+        <div id="final-message" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- 📥 Botón para descargar PDF -->
+<section id="descargar" class="download-section">
+  <h2>😝Descarga aquí</h2>
+  <p>Shhhh</p>
+  <a href="docs/pdfmusikfacts.pdf" download class="download-btn">Descargar PDF</a>
+</section>
+
+<!-- 📤 Subir documento PDF -->
+<section id="subir" class="upload-section">
+  <h2>📤Sube tu propio PDF</h2>
+  <p>Compárteme tu secreto.</p>
+
+  <form id="uploadForm">
+    <input type="file" id="pdfFile" accept="application/pdf" required>
+    <button type="submit">Subir PDF</button>
+  </form>
+
+  <p id="uploadStatus" class="status"></p>
+</section>
+  </main>
+
+  <footer>
+    <p>© 2025 Musik Facts| Creado con amor y rock🤘🏻</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

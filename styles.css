@@ -1,0 +1,315 @@
+/* 🎸 ESTILOS GENERALES */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0a0a0a;
+  color: #f2f2f2;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+header {
+  padding: 2rem 1rem;
+  background: linear-gradient(90deg, #f02d2d, #000205);
+  color: #000;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+}
+
+/* 🌎 SECCIÓN PRINCIPAL */
+.world-section {
+  padding: 2rem;
+}
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  background: #1a1a1a;
+  border: 2px solid #ff0000;
+  border-radius: 1rem;
+  width: 270px;
+  padding: 1rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #ff0000;
+}
+
+.card-emoji {
+  font-size: 2.5rem;
+}
+
+.card-content {
+  background: #111;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease-out, opacity 0.5s;
+  opacity: 0;
+}
+
+.card-content.active {
+  max-height: 300px;
+  opacity: 1;
+}
+
+/* 🎮 JUEGO */
+.game-section {
+  margin-top: 3rem;
+  padding: 2rem;
+  border-top: 2px solid #ff0000;
+}
+
+/* 🎮 SECCIÓN DEL JUEGO - VISUAL HERO */
+#juego {
+  text-align: center;
+  margin-top: 3rem;
+  padding: 2rem;
+  background: linear-gradient(180deg, #111, #1d1d1d);
+  color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+#game-area {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 2rem auto;
+  background: #0a0a0a;
+  border-radius: 15px;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+#notes-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90%;
+  pointer-events: none;
+}
+
+.note {
+  position: absolute;
+  width: 60px;
+  height: 20px;
+  border-radius: 10px;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  from { top: 0; opacity: 1; }
+  to { top: 85%; opacity: 0.9; }
+}
+
+/* Colores aleatorios para las notas */
+.note:nth-child(4n+1) { background: #e74c3c; }
+.note:nth-child(4n+2) { background: #3498db; }
+.note:nth-child(4n+3) { background: #f1c40f; }
+.note:nth-child(4n+4) { background: #2ecc71; }
+
+#hit-zone {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 320px;
+  padding: 10px;
+}
+
+.key {
+  width: 80px;
+  height: 60px;
+  line-height: 60px;
+  font-weight: bold;
+  background: #333;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 5px #999;
+}
+
+.key.active {
+  background: #fff;
+  color: #111;
+  transform: scale(1.2);
+  box-shadow: 0 0 20px #00ffcc, 0 0 30px #00ccff;
+}
+
+/* Efecto de chispa al acertar */
+.spark {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: gold;
+  animation: spark 0.5s ease-out;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+@keyframes spark {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* Panel de puntuación */
+.score-panel {
+  margin-top: 1rem;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+#final-message {
+  margin-top: 1.5rem;
+  font-size: 1.2rem;
+  color: #00eaff;
+  white-space: pre-line;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: 0;
+  animation: confettiFall 3s linear forwards;
+  z-index: 1000;
+}
+
+@keyframes confettiFall {
+  from { transform: translateY(0) rotate(0deg); opacity: 1; }
+  to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* Luces de escenario */
+.light-beam {
+  position: fixed;
+  top: 0;
+  width: 10%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(255,255,0,0.3), transparent);
+  animation: lightMove 2s ease-in-out infinite alternate;
+  z-index: 999;
+}
+
+@keyframes lightMove {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+/* ====== DESCARGA DE PDF ====== */
+.download-section {
+  text-align: center;
+  margin: 60px auto;
+  padding: 30px;
+  background: linear-gradient(135deg, #1a1a1a, #292929);
+  border-radius: 16px;
+  color: #fff;
+  width: 80%;
+  box-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+.download-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.download-section p {
+  margin-bottom: 20px;
+  color: #ddd;
+}
+
+.download-btn {
+  background: #ff0000;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.download-btn:hover {
+  background: #000000;
+  transform: scale(1.05);
+}
+
+/* ====== SUBIDA DE PDF ====== */
+.upload-section {
+  text-align: center;
+  margin: 60px auto;
+  padding: 30px;
+  background: linear-gradient(135deg, #202020, #2c2c2c);
+  border-radius: 16px;
+  color: #fff;
+  width: 80%;
+  box-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+.upload-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: #00ffcc;
+}
+
+.upload-section p {
+  margin-bottom: 15px;
+  color: #ccc;
+}
+
+.upload-section input[type="file"] {
+  margin: 10px 0;
+  padding: 8px;
+  background: #fff;
+  border-radius: 6px;
+  border: none;
+}
+
+.upload-section button {
+  background: #00b894;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.upload-section button:hover {
+  background: #00e6b8;
+  transform: scale(1.05);
+}
+
+.status {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #00ffcc;
+}
+
+/* (El resto del CSS es igual que el anterior: botones, confeti, luces, etc.) */
